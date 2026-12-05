@@ -1,0 +1,3367 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Jalia Care Management</title>
+
+<style>
+/* =====================================================
+   JALIA BRAND
+   Replace these variables with the exact colours
+   from your Jalia reference image.
+===================================================== */
+
+:root {
+    --primary: #123B5D;
+    --primary-dark: #09283F;
+    --secondary: #D9A441;
+    --secondary-light: #F7EBCB;
+
+    --background: #F5F7F8;
+    --surface: #FFFFFF;
+    --surface-soft: #F9FAFB;
+
+    --text: #17202A;
+    --muted: #697586;
+
+    --border: #E2E7EC;
+
+    --success: #18864B;
+    --success-bg: #E7F6ED;
+
+    --warning: #D88A00;
+    --warning-bg: #FFF3D6;
+
+    --danger: #C93636;
+    --danger-bg: #FDEAEA;
+
+    --info: #1769AA;
+    --info-bg: #E8F2FA;
+
+    --shadow:
+        0 8px 30px rgba(15, 35, 55, .08);
+
+    --radius: 14px;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family:
+        Inter,
+        Arial,
+        Helvetica,
+        sans-serif;
+
+    background: var(--background);
+    color: var(--text);
+}
+
+button,
+input,
+select,
+textarea {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+.hidden {
+    display: none !important;
+}
+
+
+/* =====================================================
+   TOP BAR
+===================================================== */
+
+.topbar {
+    height: 72px;
+
+    background:
+        linear-gradient(
+            110deg,
+            var(--primary-dark),
+            var(--primary)
+        );
+
+    color: white;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    padding: 0 28px;
+
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.brand-mark {
+    width: 42px;
+    height: 42px;
+
+    border-radius: 50%;
+
+    border: 2px solid var(--secondary);
+
+    display: grid;
+    place-items: center;
+
+    color: var(--secondary);
+
+    font-weight: 800;
+    font-size: 20px;
+}
+
+.brand-name {
+    font-family: Georgia, serif;
+    font-size: 25px;
+    font-weight: bold;
+}
+
+.brand-name span {
+    color: var(--secondary);
+}
+
+.top-user {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.role-badge {
+    padding: 7px 13px;
+    border-radius: 20px;
+
+    background: rgba(255,255,255,.12);
+
+    font-size: 12px;
+}
+
+.user-avatar {
+    width: 38px;
+    height: 38px;
+
+    background: var(--secondary);
+
+    color: var(--primary-dark);
+
+    border-radius: 50%;
+
+    display: grid;
+    place-items: center;
+
+    font-weight: bold;
+}
+
+
+/* =====================================================
+   LOGIN
+===================================================== */
+
+.login-page {
+    min-height: 100vh;
+
+    display: grid;
+    place-items: center;
+
+    padding: 25px;
+
+    background:
+        linear-gradient(
+            135deg,
+            var(--primary-dark),
+            var(--primary)
+        );
+}
+
+.login-card {
+    width: min(450px, 100%);
+
+    background: white;
+
+    border-radius: 20px;
+
+    padding: 40px;
+
+    box-shadow:
+        0 30px 80px rgba(0,0,0,.2);
+}
+
+.login-card .brand {
+    color: var(--primary);
+    margin-bottom: 35px;
+}
+
+.login-card h1 {
+    font-family: Georgia, serif;
+    color: var(--primary);
+}
+
+.login-card p {
+    color: var(--muted);
+}
+
+.login-buttons {
+    display: grid;
+    gap: 12px;
+    margin-top: 25px;
+}
+
+
+/* =====================================================
+   BUTTONS
+===================================================== */
+
+.btn {
+    border: none;
+    border-radius: 9px;
+
+    padding: 12px 18px;
+
+    font-weight: 700;
+
+    transition: .2s;
+}
+
+.btn:hover {
+    transform: translateY(-1px);
+}
+
+.btn-primary {
+    background: var(--primary);
+    color: white;
+}
+
+.btn-secondary {
+    background: var(--secondary);
+    color: var(--primary-dark);
+}
+
+.btn-light {
+    background: #EDF1F5;
+    color: var(--primary);
+}
+
+.btn-danger {
+    background: var(--danger);
+    color: white;
+}
+
+
+/* =====================================================
+   APPLICATION
+===================================================== */
+
+.app {
+    display: none;
+    min-height: calc(100vh - 72px);
+}
+
+.app.active {
+    display: flex;
+}
+
+
+/* =====================================================
+   SIDEBAR
+===================================================== */
+
+.sidebar {
+    width: 245px;
+
+    background: white;
+
+    border-right:
+        1px solid var(--border);
+
+    padding: 22px 15px;
+
+    flex-shrink: 0;
+}
+
+.sidebar-heading {
+    color: var(--muted);
+
+    font-size: 11px;
+    font-weight: 800;
+
+    text-transform: uppercase;
+
+    padding: 12px;
+}
+
+.sidebar-item {
+    padding: 12px 13px;
+
+    display: flex;
+    align-items: center;
+
+    gap: 12px;
+
+    border-radius: 9px;
+
+    margin-bottom: 4px;
+
+    color: #495566;
+
+    cursor: pointer;
+}
+
+.sidebar-item:hover,
+.sidebar-item.active {
+    background: var(--secondary-light);
+    color: var(--primary);
+    font-weight: 700;
+}
+
+
+/* =====================================================
+   MAIN
+===================================================== */
+
+.main {
+    flex: 1;
+
+    min-width: 0;
+
+    padding: 28px;
+
+    overflow-x: auto;
+}
+
+.page-heading {
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+    margin-bottom: 24px;
+}
+
+.page-heading h1 {
+    margin: 0;
+
+    font-family: Georgia, serif;
+
+    color: var(--primary);
+
+    font-size: 30px;
+}
+
+.page-heading p {
+    margin: 5px 0 0;
+
+    color: var(--muted);
+}
+
+
+/* =====================================================
+   PATIENT SEARCH
+===================================================== */
+
+.patient-search {
+    background: white;
+
+    border:
+        1px solid var(--border);
+
+    border-radius: var(--radius);
+
+    padding: 20px;
+
+    margin-bottom: 20px;
+
+    box-shadow: var(--shadow);
+}
+
+.search-row {
+    display: flex;
+    gap: 12px;
+}
+
+.search-input {
+    flex: 1;
+
+    border:
+        1px solid var(--border);
+
+    border-radius: 9px;
+
+    padding: 13px 15px;
+
+    outline: none;
+}
+
+.search-input:focus {
+    border-color: var(--secondary);
+}
+
+
+/* =====================================================
+   PATIENT HEADER
+===================================================== */
+
+.patient-header {
+    background:
+        linear-gradient(
+            110deg,
+            var(--primary-dark),
+            var(--primary)
+        );
+
+    color: white;
+
+    border-radius: var(--radius);
+
+    padding: 24px;
+
+    margin-bottom: 20px;
+
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+    gap: 20px;
+}
+
+.patient-info {
+    display: flex;
+
+    align-items: center;
+
+    gap: 18px;
+}
+
+.patient-avatar {
+    width: 75px;
+    height: 75px;
+
+    border-radius: 50%;
+
+    background: var(--secondary);
+
+    color: var(--primary-dark);
+
+    display: grid;
+    place-items: center;
+
+    font-size: 25px;
+    font-weight: bold;
+}
+
+.patient-header h2 {
+    margin: 0 0 5px;
+
+    font-family: Georgia, serif;
+}
+
+.patient-meta {
+    color: #D6E0EB;
+    font-size: 13px;
+}
+
+.patient-status {
+    padding: 8px 13px;
+
+    border-radius: 20px;
+
+    background: var(--success-bg);
+
+    color: var(--success);
+
+    font-weight: 800;
+
+    font-size: 12px;
+}
+
+
+/* =====================================================
+   PATIENT TABS
+===================================================== */
+
+.patient-tabs {
+    display: flex;
+
+    gap: 4px;
+
+    overflow-x: auto;
+
+    background: white;
+
+    border:
+        1px solid var(--border);
+
+    border-radius: 12px;
+
+    padding: 6px;
+
+    margin-bottom: 20px;
+}
+
+.patient-tab {
+    border: none;
+
+    background: transparent;
+
+    padding: 11px 16px;
+
+    border-radius: 8px;
+
+    color: var(--muted);
+
+    white-space: nowrap;
+
+    font-weight: 700;
+}
+
+.patient-tab:hover,
+.patient-tab.active {
+    background: var(--primary);
+
+    color: white;
+}
+
+
+/* =====================================================
+   GRID
+===================================================== */
+
+.grid {
+    display: grid;
+    gap: 20px;
+}
+
+.grid-2 {
+    grid-template-columns:
+        minmax(0, 1.4fr)
+        minmax(280px, .8fr);
+}
+
+.grid-3 {
+    grid-template-columns:
+        repeat(3, 1fr);
+}
+
+.grid-4 {
+    grid-template-columns:
+        repeat(4, 1fr);
+}
+
+
+/* =====================================================
+   CARDS
+===================================================== */
+
+.card {
+    background: white;
+
+    border:
+        1px solid var(--border);
+
+    border-radius: var(--radius);
+
+    padding: 20px;
+
+    box-shadow: var(--shadow);
+}
+
+.card-title {
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+    margin-bottom: 17px;
+}
+
+.card-title h3 {
+    margin: 0;
+
+    color: var(--primary);
+
+    font-size: 17px;
+}
+
+
+/* =====================================================
+   VITALS
+===================================================== */
+
+.vital-card {
+    position: relative;
+
+    overflow: hidden;
+}
+
+.vital-card::before {
+    content: "";
+
+    position: absolute;
+
+    left: 0;
+    top: 0;
+    bottom: 0;
+
+    width: 4px;
+
+    background: var(--secondary);
+}
+
+.vital-label {
+    color: var(--muted);
+
+    font-size: 12px;
+}
+
+.vital-value {
+    margin-top: 5px;
+
+    color: var(--primary);
+
+    font-size: 25px;
+
+    font-weight: 800;
+}
+
+.vital-unit {
+    color: var(--muted);
+
+    font-size: 11px;
+}
+
+.vital-warning {
+    background: var(--warning-bg);
+}
+
+.vital-danger {
+    background: var(--danger-bg);
+}
+
+
+/* =====================================================
+   TABLE
+===================================================== */
+
+.table-wrap {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+
+    border-collapse: collapse;
+}
+
+th {
+    text-align: left;
+
+    background: #F5F7F9;
+
+    color: var(--muted);
+
+    padding: 12px;
+
+    font-size: 12px;
+
+    text-transform: uppercase;
+}
+
+td {
+    padding: 13px 12px;
+
+    border-bottom:
+        1px solid var(--border);
+
+    font-size: 13px;
+}
+
+tr:last-child td {
+    border-bottom: none;
+}
+
+
+/* =====================================================
+   NOTES
+===================================================== */
+
+.note {
+    border-left:
+        4px solid var(--primary);
+
+    background: var(--surface-soft);
+
+    padding: 15px;
+
+    border-radius: 7px;
+
+    margin-bottom: 12px;
+}
+
+.note.doctor {
+    border-left-color: var(--secondary);
+}
+
+.note-header {
+    display: flex;
+
+    justify-content: space-between;
+
+    margin-bottom: 8px;
+}
+
+.note-author {
+    font-weight: 800;
+
+    color: var(--primary);
+}
+
+.note-time {
+    color: var(--muted);
+
+    font-size: 11px;
+}
+
+.note p {
+    margin: 0;
+
+    color: #4F5B6A;
+
+    font-size: 13px;
+}
+
+
+/* =====================================================
+   TASK BARS
+===================================================== */
+
+.task {
+    margin-bottom: 15px;
+}
+
+.task-header {
+    display: flex;
+
+    justify-content: space-between;
+
+    margin-bottom: 6px;
+
+    font-size: 13px;
+}
+
+.task-name {
+    font-weight: 700;
+}
+
+.task-status {
+    color: var(--muted);
+}
+
+.progress {
+    height: 9px;
+
+    background: #E9EDF1;
+
+    border-radius: 20px;
+
+    overflow: hidden;
+}
+
+.progress-bar {
+    height: 100%;
+
+    background:
+        linear-gradient(
+            90deg,
+            var(--primary),
+            var(--secondary)
+        );
+
+    border-radius: inherit;
+}
+
+
+/* =====================================================
+   CARDEX
+===================================================== */
+
+.cardex-board {
+    display: grid;
+
+    grid-template-columns:
+        repeat(2, minmax(0, 1fr));
+
+    gap: 14px;
+}
+
+.cardex-item {
+    border:
+        1px solid var(--border);
+
+    border-radius: 10px;
+
+    padding: 15px;
+
+    background: #FBFCFD;
+}
+
+.cardex-time {
+    font-size: 12px;
+
+    color: var(--secondary);
+
+    font-weight: 800;
+}
+
+.cardex-item h4 {
+    margin: 5px 0;
+
+    color: var(--primary);
+}
+
+.cardex-item p {
+    margin: 0;
+
+    font-size: 13px;
+
+    color: var(--muted);
+}
+
+.cardex-done {
+    border-left:
+        4px solid var(--success);
+}
+
+
+/* =====================================================
+   FORMS
+===================================================== */
+
+.form-grid {
+    display: grid;
+
+    grid-template-columns:
+        repeat(2, 1fr);
+
+    gap: 15px;
+}
+
+.form-group {
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 7px;
+}
+
+.form-group.full {
+    grid-column: 1/-1;
+}
+
+label {
+    color: var(--primary);
+
+    font-size: 12px;
+
+    font-weight: 800;
+}
+
+input,
+select,
+textarea {
+    border:
+        1px solid var(--border);
+
+    border-radius: 9px;
+
+    padding: 12px;
+
+    outline: none;
+
+    background: white;
+}
+
+textarea {
+    min-height: 120px;
+
+    resize: vertical;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    border-color: var(--secondary);
+}
+
+
+/* =====================================================
+   BADGES
+===================================================== */
+
+.badge {
+    display: inline-block;
+
+    padding: 6px 10px;
+
+    border-radius: 20px;
+
+    font-size: 11px;
+
+    font-weight: 800;
+}
+
+.badge-green {
+    background: var(--success-bg);
+    color: var(--success);
+}
+
+.badge-yellow {
+    background: var(--warning-bg);
+    color: var(--warning);
+}
+
+.badge-red {
+    background: var(--danger-bg);
+    color: var(--danger);
+}
+
+.badge-blue {
+    background: var(--info-bg);
+    color: var(--info);
+}
+
+
+/* =====================================================
+   OVERLAY / TOAST
+===================================================== */
+
+.toast {
+    position: fixed;
+
+    right: 25px;
+    bottom: 25px;
+
+    background: var(--primary);
+
+    color: white;
+
+    padding: 15px 18px;
+
+    border-radius: 10px;
+
+    box-shadow: var(--shadow);
+
+    display: none;
+
+    z-index: 5000;
+}
+
+.toast.show {
+    display: block;
+}
+
+
+/* =====================================================
+   RESPONSIVE
+===================================================== */
+
+@media(max-width: 1000px) {
+
+    .grid-4 {
+        grid-template-columns:
+            repeat(2,1fr);
+    }
+
+    .grid-3 {
+        grid-template-columns:
+            repeat(2,1fr);
+    }
+
+    .sidebar {
+        width: 215px;
+    }
+}
+
+@media(max-width: 700px) {
+
+    .topbar {
+        padding: 0 15px;
+    }
+
+    .sidebar {
+        display: none;
+    }
+
+    .main {
+        padding: 17px;
+    }
+
+    .grid-2,
+    .grid-3,
+    .grid-4,
+    .form-grid,
+    .cardex-board {
+        grid-template-columns: 1fr;
+    }
+
+    .patient-header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .search-row {
+        flex-direction: column;
+    }
+
+    .patient-info {
+        align-items: flex-start;
+    }
+}
+</style>
+</head>
+
+
+<body>
+
+
+<!-- =====================================================
+     LOGIN / ROLE SELECTION
+===================================================== -->
+
+<section
+    id="loginPage"
+    class="login-page">
+
+    <div class="login-card">
+
+        <div class="brand">
+
+            <div class="brand-mark">
+                J
+            </div>
+
+            <div>
+
+                <div class="brand-name">
+                    Jalia<span>+</span>
+                </div>
+
+                <small>
+                    Care Management
+                </small>
+
+            </div>
+
+        </div>
+
+        <h1>
+            Welcome to Jalia
+        </h1>
+
+        <p>
+            Select the portal you want to access.
+        </p>
+
+
+        <div class="login-buttons">
+
+            <button
+                class="btn btn-primary"
+                onclick="loginAs('nurse')">
+
+                👩🏾‍⚕️
+                Nurse Portal
+
+            </button>
+
+
+            <button
+                class="btn btn-secondary"
+                onclick="loginAs('doctor')">
+
+                🩺
+                Doctor Portal
+
+            </button>
+
+
+            <button
+                class="btn btn-light"
+                onclick="loginAs('admin')">
+
+                ⚙️
+                Jalia Administration
+
+            </button>
+
+        </div>
+
+        <p
+            style="
+            margin-top:25px;
+            font-size:11px;
+            ">
+
+            Demo interface only.
+            A production system must use secure
+            authentication and permissions.
+
+        </p>
+
+    </div>
+
+</section>
+
+
+<!-- =====================================================
+     TOP BAR
+===================================================== -->
+
+<header
+    id="topbar"
+    class="topbar hidden">
+
+    <div class="brand">
+
+        <div class="brand-mark">
+            J
+        </div>
+
+        <div>
+
+            <div class="brand-name">
+                Jalia<span>+</span>
+            </div>
+
+            <small>
+                Care Management
+            </small>
+
+        </div>
+
+    </div>
+
+
+    <div class="top-user">
+
+        <span
+            id="roleBadge"
+            class="role-badge">
+            Nurse
+        </span>
+
+        <div
+            class="user-avatar"
+            id="userAvatar">
+            N
+        </div>
+
+        <button
+            class="btn btn-light"
+            onclick="logout()">
+
+            Logout
+
+        </button>
+
+    </div>
+
+</header>
+
+
+<!-- =====================================================
+     CLINICAL APPLICATION
+===================================================== -->
+
+<section
+    id="clinicalApp"
+    class="app">
+
+
+    <!-- SIDEBAR -->
+
+    <aside class="sidebar">
+
+        <div class="sidebar-heading">
+            Clinical
+        </div>
+
+        <div
+            class="sidebar-item active"
+            onclick="showClinicalHome()">
+
+            🏠
+            Dashboard
+
+        </div>
+
+        <div
+            class="sidebar-item"
+            onclick="focusPatientSearch()">
+
+            🔎
+            Search Patient
+
+        </div>
+
+        <div
+            class="sidebar-item"
+            onclick="switchTab('vitals')">
+
+            ❤️
+            Vitals
+
+        </div>
+
+        <div
+            class="sidebar-item"
+            onclick="switchTab('cardex')">
+
+            📋
+            Cardex
+
+        </div>
+
+        <div
+            class="sidebar-item"
+            onclick="switchTab('notes')">
+
+            📝
+            Clinical Notes
+
+        </div>
+
+        <div
+            class="sidebar-item"
+            onclick="switchTab('tasks')">
+
+            ✓
+            Nursing Tasks
+
+        </div>
+
+
+        <div class="sidebar-heading">
+            Patient Information
+        </div>
+
+        <div
+            class="sidebar-item"
+            onclick="switchTab('diagnosis')">
+
+            🩺
+            Diagnosis
+
+        </div>
+
+        <div
+            class="sidebar-item"
+            onclick="switchTab('allergies')">
+
+            ⚠️
+            Allergies
+
+        </div>
+
+        <div
+            class="sidebar-item">
+
+            💊
+            Medication
+
+        </div>
+
+        <div
+            class="sidebar-item">
+
+            📄
+            History
+
+        </div>
+
+
+        <div class="sidebar-heading">
+            Jalia
+        </div>
+
+        <div
+            class="sidebar-item">
+
+            ⚙️
+            Settings
+
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN -->
+
+    <main class="main">
+
+
+        <!-- PAGE HEADING -->
+
+        <div class="page-heading">
+
+            <div>
+
+                <h1>
+                    Clinical Dashboard
+                </h1>
+
+                <p>
+                    Search for a patient to open
+                    their clinical record.
+                </p>
+
+            </div>
+
+            <button
+                class="btn btn-secondary"
+                onclick="focusPatientSearch()">
+
+                + Search Patient
+
+            </button>
+
+        </div>
+
+
+        <!-- PATIENT SEARCH -->
+
+        <div
+            id="patientSearch"
+            class="patient-search">
+
+            <div class="card-title">
+
+                <h3>
+                    Search Patient
+                </h3>
+
+                <span
+                    class="badge badge-blue">
+
+                    Nurses & Doctors
+
+                </span>
+
+            </div>
+
+
+            <div class="search-row">
+
+                <input
+                    id="patientSearchInput"
+                    class="search-input"
+                    placeholder="Search patient by name or patient number..."
+                    onkeyup="searchPatient()">
+
+
+                <button
+                    class="btn btn-primary"
+                    onclick="searchPatient()">
+
+                    Search
+
+                </button>
+
+            </div>
+
+
+            <div
+                id="searchResults"
+                style="margin-top:15px;">
+
+            </div>
+
+        </div>
+
+
+        <!-- PATIENT RECORD -->
+
+        <div
+            id="patientRecord"
+            class="hidden">
+
+
+            <!-- PATIENT HEADER -->
+
+            <div class="patient-header">
+
+                <div class="patient-info">
+
+                    <div
+                        id="patientAvatar"
+                        class="patient-avatar">
+
+                        AM
+
+                    </div>
+
+                    <div>
+
+                        <h2
+                            id="patientName">
+
+                            Anne Mwende
+
+                        </h2>
+
+                        <div
+                            id="patientMeta"
+                            class="patient-meta">
+
+                            JAL-000241 • Female • 67 years
+                            • Ward 3B
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <div>
+
+                    <span
+                        id="patientStatus"
+                        class="patient-status">
+
+                        Stable
+
+                    </span>
+
+                </div>
+
+            </div>
+
+
+            <!-- PATIENT TABS -->
+
+            <div class="patient-tabs">
+
+                <button
+                    class="patient-tab active"
+                    onclick="switchTab('summary')">
+
+                    Summary
+
+                </button>
+
+                <button
+                    class="patient-tab"
+                    onclick="switchTab('vitals')">
+
+                    Vitals
+
+                </button>
+
+                <button
+                    class="patient-tab"
+                    onclick="switchTab('tasks')">
+
+                    Tasks
+
+                </button>
+
+                <button
+                    class="patient-tab"
+                    onclick="switchTab('cardex')">
+
+                    Cardex
+
+                </button>
+
+                <button
+                    class="patient-tab"
+                    onclick="switchTab('notes')">
+
+                    Doctor's Notes
+
+                </button>
+
+                <button
+                    class="patient-tab"
+                    onclick="switchTab('diagnosis')">
+
+                    Diagnosis
+
+                </button>
+
+                <button
+                    class="patient-tab"
+                    onclick="switchTab('allergies')">
+
+                    Allergies
+
+                </button>
+
+            </div>
+
+
+            <!-- =================================================
+                 SUMMARY
+            ================================================= -->
+
+            <section
+                id="tab-summary"
+                class="tab-content">
+
+
+                <div class="grid grid-4">
+
+                    <div class="card vital-card">
+
+                        <div class="vital-label">
+                            Blood Pressure
+                        </div>
+
+                        <div class="vital-value">
+                            128/78
+                        </div>
+
+                        <div class="vital-unit">
+                            mmHg
+                        </div>
+
+                    </div>
+
+
+                    <div class="card vital-card">
+
+                        <div class="vital-label">
+                            Pulse
+                        </div>
+
+                        <div class="vital-value">
+                            78
+                        </div>
+
+                        <div class="vital-unit">
+                            bpm
+                        </div>
+
+                    </div>
+
+
+                    <div class="card vital-card">
+
+                        <div class="vital-label">
+                            Temperature
+                        </div>
+
+                        <div class="vital-value">
+                            36.8
+                        </div>
+
+                        <div class="vital-unit">
+                            °C
+                        </div>
+
+                    </div>
+
+
+                    <div class="card vital-card">
+
+                        <div class="vital-label">
+                            SpO₂
+                        </div>
+
+                        <div class="vital-value">
+                            97
+                        </div>
+
+                        <div class="vital-unit">
+                            %
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <br>
+
+
+                <div class="grid grid-2">
+
+
+                    <!-- DOCTOR NOTE -->
+
+                    <div class="card">
+
+                        <div class="card-title">
+
+                            <h3>
+                                Latest Doctor's Note
+                            </h3>
+
+                            <span
+                                class="badge badge-yellow">
+
+                                Doctor
+
+                            </span>
+
+                        </div>
+
+
+                        <div class="note doctor">
+
+                            <div class="note-header">
+
+                                <span class="note-author">
+                                    Dr. A. Kamau
+                                </span>
+
+                                <span class="note-time">
+                                    Today, 09:40
+                                </span>
+
+                            </div>
+
+                            <p>
+
+                                Patient reviewed.
+                                Continue prescribed care plan.
+                                Monitor vital signs and report
+                                any significant changes.
+
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- TASKS -->
+
+                    <div class="card">
+
+                        <div class="card-title">
+
+                            <h3>
+                                Today's Tasks
+                            </h3>
+
+                            <span
+                                class="badge badge-blue">
+
+                                3 / 5
+
+                            </span>
+
+                        </div>
+
+
+                        <div class="task">
+
+                            <div class="task-header">
+
+                                <span class="task-name">
+                                    Morning vitals
+                                </span>
+
+                                <span class="task-status">
+                                    Complete
+                                </span>
+
+                            </div>
+
+                            <div class="progress">
+                                <div
+                                    class="progress-bar"
+                                    style="width:100%">
+                                </div>
+                            </div>
+
+                        </div>
+
+
+                        <div class="task">
+
+                            <div class="task-header">
+
+                                <span class="task-name">
+                                    Medication round
+                                </span>
+
+                                <span class="task-status">
+                                    Complete
+                                </span>
+
+                            </div>
+
+                            <div class="progress">
+                                <div
+                                    class="progress-bar"
+                                    style="width:100%">
+                                </div>
+                            </div>
+
+                        </div>
+
+
+                        <div class="task">
+
+                            <div class="task-header">
+
+                                <span class="task-name">
+                                    Wound observation
+                                </span>
+
+                                <span class="task-status">
+                                    Pending
+                                </span>
+
+                            </div>
+
+                            <div class="progress">
+                                <div
+                                    class="progress-bar"
+                                    style="width:60%">
+                                </div>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <br>
+
+
+                <!-- CARE TEAM -->
+
+                <div class="card">
+
+                    <div class="card-title">
+
+                        <h3>
+                            Patient Care Summary
+                        </h3>
+
+                    </div>
+
+
+                    <div class="grid grid-3">
+
+                        <div>
+
+                            <span
+                                class="vital-label">
+
+                                Admission
+
+                            </span>
+
+                            <strong>
+                                04 Dec 2026
+                            </strong>
+
+                        </div>
+
+
+                        <div>
+
+                            <span
+                                class="vital-label">
+
+                                Ward
+
+                            </span>
+
+                            <strong>
+                                Ward 3B
+                            </strong>
+
+                        </div>
+
+
+                        <div>
+
+                            <span
+                                class="vital-label">
+
+                                Attending Doctor
+
+                            </span>
+
+                            <strong>
+                                Dr. A. Kamau
+                            </strong>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- =================================================
+                 VITALS
+            ================================================= -->
+
+            <section
+                id="tab-vitals"
+                class="tab-content hidden">
+
+
+                <div class="card">
+
+                    <div class="card-title">
+
+                        <h3>
+                            Record Patient Vitals
+                        </h3>
+
+                        <button
+                            class="btn btn-secondary"
+                            onclick="saveVitals()">
+
+                            Save Vitals
+
+                        </button>
+
+                    </div>
+
+
+                    <div class="form-grid">
+
+
+                        <div class="form-group">
+
+                            <label>
+                                Blood Pressure
+                            </label>
+
+                            <input
+                                id="bp"
+                                placeholder="e.g. 120/80"
+                                value="128/78">
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label>
+                                Pulse Rate
+                            </label>
+
+                            <input
+                                id="pulse"
+                                type="number"
+                                placeholder="bpm"
+                                value="78">
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label>
+                                Respiratory Rate
+                            </label>
+
+                            <input
+                                id="resp"
+                                type="number"
+                                placeholder="breaths/min"
+                                value="18">
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label>
+                                Temperature
+                            </label>
+
+                            <input
+                                id="temperature"
+                                type="number"
+                                step=".1"
+                                placeholder="°C"
+                                value="36.8">
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label>
+                                SpO₂
+                            </label>
+
+                            <input
+                                id="spo2"
+                                type="number"
+                                placeholder="%"
+                                value="97">
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label>
+                                Weight
+                            </label>
+
+                            <input
+                                id="weight"
+                                type="number"
+                                placeholder="kg">
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label>
+                                Height
+                            </label>
+
+                            <input
+                                id="height"
+                                type="number"
+                                placeholder="cm">
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label>
+                                Pain Score
+                            </label>
+
+                            <select id="pain">
+
+                                <option>0 - No pain</option>
+                                <option>1 - Mild</option>
+                                <option>2 - Mild</option>
+                                <option>3 - Mild</option>
+                                <option>4 - Moderate</option>
+                                <option>5 - Moderate</option>
+                                <option>6 - Moderate</option>
+                                <option>7 - Severe</option>
+                                <option>8 - Severe</option>
+                                <option>9 - Severe</option>
+                                <option>10 - Worst possible</option>
+
+                            </select>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <br>
+
+
+                <div class="card">
+
+                    <div class="card-title">
+
+                        <h3>
+                            Vitals History
+                        </h3>
+
+                        <span class="badge badge-blue">
+                            Latest entries
+                        </span>
+
+                    </div>
+
+
+                    <div class="table-wrap">
+
+                        <table>
+
+                            <thead>
+
+                                <tr>
+                                    <th>Date</th>
+                                    <th>Time</th>
+                                    <th>BP</th>
+                                    <th>Pulse</th>
+                                    <th>Temp</th>
+                                    <th>SpO₂</th>
+                                    <th>Recorded By</th>
+                                </tr>
+
+                            </thead>
+
+
+                            <tbody id="vitalsHistory">
+
+                                <tr>
+                                    <td>05 Dec</td>
+                                    <td>08:30</td>
+                                    <td>128/78</td>
+                                    <td>78</td>
+                                    <td>36.8°C</td>
+                                    <td>97%</td>
+                                    <td>Nurse Wanjiru</td>
+                                </tr>
+
+                                <tr>
+                                    <td>04 Dec</td>
+                                    <td>20:10</td>
+                                    <td>130/80</td>
+                                    <td>82</td>
+                                    <td>37.0°C</td>
+                                    <td>97%</td>
+                                    <td>Nurse Amina</td>
+                                </tr>
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- =================================================
+                 TASKS
+            ================================================= -->
+
+            <section
+                id="tab-tasks"
+                class="tab-content hidden">
+
+
+                <div class="card">
+
+                    <div class="card-title">
+
+                        <h3>
+                            Nursing Task Board
+                        </h3>
+
+                        <button
+                            class="btn btn-secondary"
+                            onclick="addTask()">
+
+                            + Add Task
+
+                        </button>
+
+                    </div>
+
+
+                    <div id="taskBoard">
+
+
+                        <div class="task">
+
+                            <div class="task-header">
+
+                                <span class="task-name">
+                                    Morning vital signs
+                                </span>
+
+                                <span
+                                    class="badge badge-green">
+
+                                    Completed
+
+                                </span>
+
+                            </div>
+
+                            <div class="progress">
+
+                                <div
+                                    class="progress-bar"
+                                    style="width:100%">
+                                </div>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="task">
+
+                            <div class="task-header">
+
+                                <span class="task-name">
+                                    Medication round — 10:00
+                                </span>
+
+                                <span
+                                    class="badge badge-green">
+
+                                    Completed
+
+                                </span>
+
+                            </div>
+
+                            <div class="progress">
+
+                                <div
+                                    class="progress-bar"
+                                    style="width:100%">
+                                </div>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="task">
+
+                            <div class="task-header">
+
+                                <span class="task-name">
+                                    Wound assessment
+                                </span>
+
+                                <span
+                                    class="badge badge-yellow">
+
+                                    Pending
+
+                                </span>
+
+                            </div>
+
+                            <div class="progress">
+
+                                <div
+                                    class="progress-bar"
+                                    style="width:55%">
+                                </div>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="task">
+
+                            <div class="task-header">
+
+                                <span class="task-name">
+                                    Evening vitals
+                                </span>
+
+                                <span
+                                    class="badge badge-blue">
+
+                                    Scheduled
+
+                                </span>
+
+                            </div>
+
+                            <div class="progress">
+
+                                <div
+                                    class="progress-bar"
+                                    style="width:20%">
+                                </div>
+
+                            </div>
+
+                        </div>
+
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- =================================================
+                 CARDEX
+            ================================================= -->
+
+            <section
+                id="tab-cardex"
+                class="tab-content hidden">
+
+
+                <div class="card">
+
+                    <div class="card-title">
+
+                        <h3>
+                            Nursing Cardex
+                        </h3>
+
+                        <span
+                            class="badge badge-blue">
+
+                            Visible to assigned nurses
+
+                        </span>
+
+                    </div>
+
+
+                    <div class="cardex-board">
+
+
+                        <div
+                            class="cardex-item cardex-done">
+
+                            <div class="cardex-time">
+                                06:00
+                            </div>
+
+                            <h4>
+                                Morning care
+                            </h4>
+
+                            <p>
+                                Personal hygiene and comfort
+                                care completed.
+                            </p>
+
+                        </div>
+
+
+                        <div
+                            class="cardex-item cardex-done">
+
+                            <div class="cardex-time">
+                                08:00
+                            </div>
+
+                            <h4>
+                                Vital signs
+                            </h4>
+
+                            <p>
+                                Vitals recorded and reviewed.
+                            </p>
+
+                        </div>
+
+
+                        <div class="cardex-item">
+
+                            <div class="cardex-time">
+                                10:00
+                            </div>
+
+                            <h4>
+                                Medication round
+                            </h4>
+
+                            <p>
+                                Medication task scheduled.
+                            </p>
+
+                        </div>
+
+
+                        <div class="cardex-item">
+
+                            <div class="cardex-time">
+                                12:00
+                            </div>
+
+                            <h4>
+                                Nutrition
+                            </h4>
+
+                            <p>
+                                Record intake and tolerance.
+                            </p>
+
+                        </div>
+
+
+                        <div class="cardex-item">
+
+                            <div class="cardex-time">
+                                14:00
+                            </div>
+
+                            <h4>
+                                Mobility
+                            </h4>
+
+                            <p>
+                                Assess mobility and comfort.
+                            </p>
+
+                        </div>
+
+
+                        <div class="cardex-item">
+
+                            <div class="cardex-time">
+                                18:00
+                            </div>
+
+                            <h4>
+                                Evening observations
+                            </h4>
+
+                            <p>
+                                Complete evening observations.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- =================================================
+                 NOTES
+            ================================================= -->
+
+            <section
+                id="tab-notes"
+                class="tab-content hidden">
+
+
+                <div class="grid grid-2">
+
+
+                    <div class="card">
+
+                        <div class="card-title">
+
+                            <h3>
+                                Doctor's Notes
+                            </h3>
+
+                            <span
+                                class="badge badge-yellow">
+
+                                Clinical
+
+                            </span>
+
+                        </div>
+
+
+                        <div id="doctorNotes">
+
+
+                            <div class="note doctor">
+
+                                <div class="note-header">
+
+                                    <span class="note-author">
+                                        Dr. A. Kamau
+                                    </span>
+
+                                    <span class="note-time">
+                                        05 Dec 09:40
+                                    </span>
+
+                                </div>
+
+                                <p>
+                                    Patient reviewed.
+                                    Continue current care plan.
+                                    Monitor observations.
+                                </p>
+
+                            </div>
+
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="card">
+
+                        <div class="card-title">
+
+                            <h3>
+                                Add Clinical Note
+                            </h3>
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label>
+                                Note
+                            </label>
+
+                            <textarea
+                                id="newNote"
+                                placeholder="Enter clinical note...">
+                            </textarea>
+
+                        </div>
+
+                        <br>
+
+                        <button
+                            class="btn btn-primary"
+                            onclick="saveDoctorNote()">
+
+                            Save Note
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- =================================================
+                 DIAGNOSIS
+            ================================================= -->
+
+            <section
+                id="tab-diagnosis"
+                class="tab-content hidden">
+
+
+                <div class="card">
+
+                    <div class="card-title">
+
+                        <h3>
+                            Diagnoses & Conditions
+                        </h3>
+
+                        <button
+                            class="btn btn-secondary"
+                            onclick="addDiagnosis()">
+
+                            + Add Diagnosis
+
+                        </button>
+
+                    </div>
+
+
+                    <div
+                        class="table-wrap">
+
+                        <table>
+
+                            <thead>
+
+                                <tr>
+
+                                    <th>
+                                        Condition
+                                    </th>
+
+                                    <th>
+                                        Status
+                                    </th>
+
+                                    <th>
+                                        Date Recorded
+                                    </th>
+
+                                    <th>
+                                        Recorded By
+                                    </th>
+
+                                </tr>
+
+                            </thead>
+
+
+                            <tbody
+                                id="diagnosisTable">
+
+                                <tr>
+
+                                    <td>
+                                        Hypertension
+                                    </td>
+
+                                    <td>
+                                        <span
+                                            class="badge badge-green">
+
+                                            Active
+
+                                        </span>
+                                    </td>
+
+                                    <td>
+                                        04 Dec 2026
+                                    </td>
+
+                                    <td>
+                                        Dr. A. Kamau
+                                    </td>
+
+                                </tr>
+
+                                <tr>
+
+                                    <td>
+                                        Osteoarthritis
+                                    </td>
+
+                                    <td>
+                                        <span
+                                            class="badge badge-green">
+
+                                            Active
+
+                                        </span>
+                                    </td>
+
+                                    <td>
+                                        04 Dec 2026
+                                    </td>
+
+                                    <td>
+                                        Dr. A. Kamau
+                                    </td>
+
+                                </tr>
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- =================================================
+                 ALLERGIES
+            ================================================= -->
+
+            <section
+                id="tab-allergies"
+                class="tab-content hidden">
+
+
+                <div class="card">
+
+                    <div class="card-title">
+
+                        <h3>
+                            Allergies
+                        </h3>
+
+                        <span
+                            class="badge badge-red">
+
+                            Important
+
+                        </span>
+
+                    </div>
+
+
+                    <div class="table-wrap">
+
+                        <table>
+
+                            <thead>
+
+                                <tr>
+                                    <th>
+                                        Allergen
+                                    </th>
+
+                                    <th>
+                                        Severity
+                                    </th>
+
+                                    <th>
+                                        Reaction
+                                    </th>
+
+                                    <th>
+                                        Notes
+                                    </th>
+                                </tr>
+
+                            </thead>
+
+
+                            <tbody>
+
+                                <tr>
+
+                                    <td>
+                                        Penicillin
+                                    </td>
+
+                                    <td>
+
+                                        <span
+                                            class="badge badge-red">
+
+                                            Severe
+
+                                        </span>
+
+                                    </td>
+
+                                    <td>
+                                        Rash
+                                    </td>
+
+                                    <td>
+                                        Avoid unless reviewed
+                                        by authorised clinician.
+                                    </td>
+
+                                </tr>
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+        </div>
+
+    </main>
+
+</section>
+
+
+<!-- =====================================================
+     TOAST
+===================================================== -->
+
+<div
+    id="toast"
+    class="toast">
+
+    Saved successfully.
+
+</div>
+
+
+<script>
+
+/* =====================================================
+   DEMO PATIENT DATABASE
+===================================================== */
+
+const patients = [
+
+    {
+        id: "JAL-000241",
+        name: "Anne Mwende",
+        gender: "Female",
+        age: 67,
+        ward: "Ward 3B",
+        status: "Stable"
+    },
+
+    {
+        id: "JAL-000242",
+        name: "John Kamau",
+        gender: "Male",
+        age: 54,
+        ward: "Ward 2A",
+        status: "Needs Attention"
+    },
+
+    {
+        id: "JAL-000243",
+        name: "Mary Wanjiru",
+        gender: "Female",
+        age: 42,
+        ward: "Ward 1C",
+        status: "Stable"
+    }
+
+];
+
+
+/* =====================================================
+   LOGIN
+===================================================== */
+
+let currentRole = "nurse";
+
+function loginAs(role) {
+
+    currentRole = role;
+
+    document
+        .getElementById("loginPage")
+        .classList.add("hidden");
+
+    document
+        .getElementById("topbar")
+        .classList.remove("hidden");
+
+    document
+        .getElementById("clinicalApp")
+        .classList.add("active");
+
+
+    let label = "Nurse";
+
+    if (role === "doctor") {
+        label = "Doctor";
+    }
+
+    if (role === "admin") {
+        label = "Administrator";
+    }
+
+
+    document
+        .getElementById("roleBadge")
+        .textContent = label;
+
+
+    document
+        .getElementById("userAvatar")
+        .textContent =
+        label.charAt(0);
+
+
+    showClinicalHome();
+}
+
+
+/* =====================================================
+   LOGOUT
+===================================================== */
+
+function logout() {
+
+    document
+        .getElementById("clinicalApp")
+        .classList.remove("active");
+
+    document
+        .getElementById("topbar")
+        .classList.add("hidden");
+
+    document
+        .getElementById("loginPage")
+        .classList.remove("hidden");
+
+    document
+        .getElementById("patientRecord")
+        .classList.add("hidden");
+
+}
+
+
+/* =====================================================
+   PATIENT SEARCH
+===================================================== */
+
+function searchPatient() {
+
+    const query =
+        document
+            .getElementById("patientSearchInput")
+            .value
+            .trim()
+            .toLowerCase();
+
+
+    const results =
+        document
+            .getElementById("searchResults");
+
+
+    if (!query) {
+
+        results.innerHTML = "";
+
+        return;
+
+    }
+
+
+    const matches =
+        patients.filter(patient =>
+
+            patient.name
+                .toLowerCase()
+                .includes(query)
+
+            ||
+
+            patient.id
+                .toLowerCase()
+                .includes(query)
+
+        );
+
+
+    if (!matches.length) {
+
+        results.innerHTML = `
+            <div class="card">
+                No patient found.
+            </div>
+        `;
+
+        return;
+
+    }
+
+
+    results.innerHTML =
+        matches.map(patient => `
+
+            <div
+                class="card"
+                style="
+                    margin-bottom:10px;
+                    cursor:pointer;
+                "
+                onclick="
+                    openPatient('${patient.id}')
+                ">
+
+                <strong>
+                    ${patient.name}
+                </strong>
+
+                <br>
+
+                <small>
+                    ${patient.id}
+                    •
+                    ${patient.gender}
+                    •
+                    ${patient.age} years
+                    •
+                    ${patient.ward}
+                </small>
+
+            </div>
+
+        `).join("");
+
+}
+
+
+/* =====================================================
+   OPEN PATIENT
+===================================================== */
+
+function openPatient(id) {
+
+    const patient =
+        patients.find(
+            item => item.id === id
+        );
+
+
+    if (!patient) return;
+
+
+    document
+        .getElementById("patientRecord")
+        .classList.remove("hidden");
+
+
+    document
+        .getElementById("patientName")
+        .textContent =
+        patient.name;
+
+
+    document
+        .getElementById("patientMeta")
+        .textContent =
+
+        `${patient.id} •
+         ${patient.gender} •
+         ${patient.age} years •
+         ${patient.ward}`;
+
+
+    document
+        .getElementById("patientStatus")
+        .textContent =
+        patient.status;
+
+
+    document
+        .getElementById("patientAvatar")
+        .textContent =
+
+        patient.name
+            .split(" ")
+            .map(n => n[0])
+            .join("")
+            .substring(0,2)
+            .toUpperCase();
+
+
+    switchTab("summary");
+
+
+    showToast(
+        `Opened ${patient.name}'s clinical record`
+    );
+
+}
+
+
+/* =====================================================
+   TABS
+===================================================== */
+
+function switchTab(tab) {
+
+    const tabs =
+        document.querySelectorAll(
+            ".tab-content"
+        );
+
+    tabs.forEach(section => {
+
+        section.classList.add("hidden");
+
+    });
+
+
+    const selected =
+        document.getElementById(
+            `tab-${tab}`
+        );
+
+
+    if (selected) {
+
+        selected.classList.remove("hidden");
+
+    }
+
+
+    const buttons =
+        document.querySelectorAll(
+            ".patient-tab"
+        );
+
+
+    buttons.forEach(button => {
+
+        button.classList.remove("active");
+
+        if (
+            button.textContent
+                .toLowerCase()
+                .includes(
+                    tab === "summary"
+                    ? "summary"
+                    : tab
+                )
+        ) {
+
+            button.classList.add("active");
+
+        }
+
+    });
+
+}
+
+
+/* =====================================================
+   FOCUS SEARCH
+===================================================== */
+
+function focusPatientSearch() {
+
+    const input =
+        document.getElementById(
+            "patientSearchInput"
+        );
+
+    input.focus();
+
+    input.scrollIntoView({
+        behavior: "smooth",
+        block: "center"
+    });
+
+}
+
+
+/* =====================================================
+   HOME
+===================================================== */
+
+function showClinicalHome() {
+
+    document
+        .getElementById("patientRecord")
+        .classList.add("hidden");
+
+    focusPatientSearch();
+
+}
+
+
+/* =====================================================
+   SAVE VITALS
+===================================================== */
+
+function saveVitals() {
+
+    const bp =
+        document.getElementById("bp").value;
+
+    const pulse =
+        document.getElementById("pulse").value;
+
+    const temperature =
+        document
+            .getElementById("temperature")
+            .value;
+
+    const spo2 =
+        document.getElementById("spo2").value;
+
+
+    const table =
+        document.getElementById(
+            "vitalsHistory"
+        );
+
+
+    const row =
+        document.createElement("tr");
+
+
+    const now =
+        new Date();
+
+
+    row.innerHTML = `
+
+        <td>
+            ${now.toLocaleDateString()}
+        </td>
+
+        <td>
+            ${now.toLocaleTimeString([], {
+                hour: "2-digit",
+                minute: "2-digit"
+            })}
+        </td>
+
+        <td>${bp}</td>
+
+        <td>${pulse}</td>
+
+        <td>${temperature}°C</td>
+
+        <td>${spo2}%</td>
+
+        <td>
+            Current User
+        </td>
+
+    `;
+
+
+    table.prepend(row);
+
+
+    showToast(
+        "Vitals recorded successfully"
+    );
+
+}
+
+
+/* =====================================================
+   ADD TASK
+===================================================== */
+
+function addTask() {
+
+    const name =
+        prompt(
+            "Enter the nursing task:"
+        );
+
+
+    if (!name) return;
+
+
+    const board =
+        document.getElementById(
+            "taskBoard"
+        );
+
+
+    const task =
+        document.createElement("div");
+
+
+    task.className = "task";
+
+
+    task.innerHTML = `
+
+        <div class="task-header">
+
+            <span class="task-name">
+                ${name}
+            </span>
+
+            <span
+                class="badge badge-blue">
+
+                New
+
+            </span>
+
+        </div>
+
+        <div class="progress">
+
+            <div
+                class="progress-bar"
+                style="width:0%">
+
+            </div>
+
+        </div>
+
+    `;
+
+
+    board.appendChild(task);
+
+
+    showToast(
+        "Task added to nursing task board"
+    );
+
+}
+
+
+/* =====================================================
+   DOCTOR NOTE
+===================================================== */
+
+function saveDoctorNote() {
+
+    const textarea =
+        document.getElementById(
+            "newNote"
+        );
+
+
+    const text =
+        textarea.value.trim();
+
+
+    if (!text) {
+
+        showToast(
+            "Please enter a note first."
+        );
+
+        return;
+
+    }
+
+
+    const notes =
+        document.getElementById(
+            "doctorNotes"
+        );
+
+
+    const note =
+        document.createElement("div");
+
+
+    note.className = "note doctor";
+
+
+    note.innerHTML = `
+
+        <div class="note-header">
+
+            <span class="note-author">
+                Current User
+            </span>
+
+            <span class="note-time">
+                Just now
+            </span>
+
+        </div>
+
+        <p>
+            ${text}
+        </p>
+
+    `;
+
+
+    notes.prepend(note);
+
+
+    textarea.value = "";
+
+
+    showToast(
+        "Clinical note saved"
+    );
+
+}
+
+
+/* =====================================================
+   ADD DIAGNOSIS
+===================================================== */
+
+function addDiagnosis() {
+
+    const diagnosis =
+        prompt(
+            "Enter diagnosis/condition:"
+        );
+
+
+    if (!diagnosis) return;
+
+
+    const table =
+        document.getElementById(
+            "diagnosisTable"
+        );
+
+
+    const row =
+        document.createElement("tr");
+
+
+    row.innerHTML = `
+
+        <td>
+            ${diagnosis}
+        </td>
+
+        <td>
+
+            <span
+                class="badge badge-green">
+
+                Active
+
+            </span>
+
+        </td>
+
+        <td>
+            ${new Date()
+                .toLocaleDateString()}
+        </td>
+
+        <td>
+            Current User
+        </td>
+
+    `;
+
+
+    table.appendChild(row);
+
+
+    showToast(
+        "Diagnosis added"
+    );
+
+}
+
+
+
+
+function showToast(message) {
+
+    const toast =
+        document.getElementById(
+            "toast"
+        );
+
+
+    toast.textContent =
+        message;
+
+
+    toast.classList.add("show");
+
+
+    setTimeout(() => {
+
+        toast.classList.remove(
+            "show"
+        );
+
+    }, 3000);
+
+}
+
+</script>
+
+</body>
+</html>
